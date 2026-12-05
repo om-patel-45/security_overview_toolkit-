@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SentinelLab cybersecurity operations dashboard portfolio project.">
+  <title>SentinelLab | Security Operations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#overview" aria-label="SentinelLab home">
+        <span class="brand-mark">S<span>_</span></span>
+        <span>sentinel<span class="brand-light">lab</span><small>SECURITY CONSOLE</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#overview"><span>◈</span> Overview</a>
+        <a class="nav-link" href="#threats"><span>⌁</span> Threat feed <b class="nav-count">06</b></a>
+        <a class="nav-link" href="#posture"><span>▦</span> Security posture</a>
+        <a class="nav-link" href="#toolkit"><span>⌘</span> Analyst toolkit</a>
+      </nav>
+      <div class="side-label side-label-spaced">RESOURCES</div>
+      <a class="nav-link" href="#about"><span>◎</span> About this lab</a>
+      <div class="sidebar-bottom">
+        <div class="status-card">
+          <span class="status-dot"></span>
+          <div><strong>All systems nominal</strong><small>Demo environment active</small></div>
+        </div>
+        <div class="profile">
+          <div class="avatar">OP</div>
+          <div><strong>Security Analyst</strong><small>Portfolio / Student</small></div>
+          <span class="profile-more">•••</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong>Overview</strong></div>
+        <div class="top-actions">
+          <span class="live-pill"><i></i> LIVE DEMO</span>
+          <button class="icon-button" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme">◐</button>
+        </div>
+      </header>
+
+      <section class="welcome-row">
+        <div>
+          <p class="eyebrow">SUNDAY, NOVEMBER 29, 2026 <span class="eyebrow-line"></span> SOC WORKSPACE</p>
+          <h1>Security <span>Overview</span></h1>
+          <p class="subheading">A clear view of your simulated security environment.</p>
+        </div>
+        <div class="range-control"><span class="range-dot"></span> Last 24 hours <span class="chevron">⌄</span></div>
+      </section>
+
+      <section class="metric-grid" aria-label="Security metrics">
+        <article class="metric-card">
+          <div class="metric-top"><span>THREATS DETECTED</span><span class="metric-icon orange">⌁</span></div>
+          <div class="metric-value">1,284 <span class="trend up">↗ 12.8%</span></div>
+          <p>Compared to previous period</p><div class="sparkline spark-orange"><i></i></div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-top"><span>BLOCKED ATTACKS</span><span class="metric-icon green">⊘</span></div>
+          <div class="metric-value">1,176 <span class="trend up">↗ 8.4%</span></div>
+          <p>Automated protection actions</p><div class="sparkline spark-green"><i></i></div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-top"><span>OPEN INCIDENTS</span><span class="metric-icon red">!</span></div>
+          <div class="metric-value">08 <span class="trend down">↓ 2.1%</span></div>
+          <p>Require analyst attention</p><div class="sparkline spark-red"><i></i></div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-top"><span>RISK SCORE</span><span class="metric-icon blue">⌖</span></div>
+          <div class="metric-value">24<span class="value-unit">/100</span><span class="risk-label">LOW</span></div>
+          <p>Overall environment exposure</p><div class="risk-track"><span></span></div>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel chart-panel" id="posture">
+          <div class="panel-heading">
+            <div><p class="eyebrow">ACTIVITY MONITOR</p><h2>Threat activity</h2></div>
+            <div class="legend"><span><i class="legend-threat"></i> Detected</span><span><i class="legend-blocked"></i> Blocked</span></div>
+          </div>
+          <div class="chart-summary"><strong>8,492</strong><span>events monitored <b>↑ 6.2%</b></span></div>
+          <div class="chart" role="img" aria-label="Illustrative bar chart of detected and blocked events across seven days">
+            <div class="y-labels"><span>2k</span><span>1.5k</span><span>1k</span><span>500</span><span>0</span></div>
+            <div class="chart-plot">
+              <div class="grid-lines"><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="bar-group"><div class="bar detected" style="height:48%"></div><div class="bar blocked" style="height:65%"></div><small>MON</small></div>
+              <div class="bar-group"><div class="bar detected" style="height:67%"></div><div class="bar blocked" style="height:76%"></div><small>TUE</small></div>
+              <div class="bar-group"><div class="bar detected" style="height:56%"></div><div class="bar blocked" style="height:83%"></div><small>WED</small></div>
+              <div class="bar-group"><div class="bar detected" style="height:76%"></div><div class="bar blocked" style="height:90%"></div><small>THU</small></div>
+              <div class="bar-group"><div class="bar detected" style="height:45%"></div><div class="bar blocked" style="height:70%"></div><small>FRI</small></div>
+              <div class="bar-group"><div class="bar detected" style="height:60%"></div><div class="bar blocked" style="height:82%"></div><small>SAT</small></div>
+              <div class="bar-group"><div class="bar detected" style="height:52%"></div><div class="bar blocked" style="height:74%"></div><small>SUN</small></div>
+            </div>
+          </div>
+          <p class="chart-footnote">Illustrative telemetry · Sample data for interface demonstration</p>
+        </article>
+
+        <article class="panel posture-panel">
+          <div class="panel-heading"><div><p class="eyebrow">ENVIRONMENT HEALTH</p><h2>Security posture</h2></div><button class="more-button" aria-label="More options">•••</button></div>
+          <div class="posture-score"><div class="score-ring"><div><strong>76</strong><small>/ 100</small></div></div><div><strong>Good standing</strong><p>Your baseline controls are<br> performing as expected.</p></div></div>
+          <div class="control-list">
+            <div><span><i class="control-icon">✓</i> Endpoint protection</span><b>98%</b></div>
+            <div class="progress"><i style="width:98%"></i></div>
+            <div><span><i class="control-icon">✓</i> Multi-factor authentication</span><b>86%</b></div>
+            <div class="progress"><i style="width:86%"></i></div>
+            <div><span><i class="control-icon warn">!</i> Patch compliance</span><b>64%</b></div>
+            <div class="progress"><i class="warning-progress" style="width:64%"></i></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel threat-panel" id="threats">
+        <div class="panel-heading threat-heading">
+          <div><p class="eyebrow">INVESTIGATION QUEUE</p><h2>Recent threat activity <span class="count-badge">06</span></h2></div>
+          <button class="export-button" id="exportBtn">↓ <span>Export CSV</span></button>
+        </div>
+        <div class="table-tools">
+          <label class="search-box"><span>⌕</span><input id="threatSearch" type="search" placeholder="Search indicators, type or source..." aria-label="Search threats"></label>
+          <div class="filter-group" role="group" aria-label="Filter by severity">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="Critical">Critical</button>
+            <button class="filter-btn" data-filter="High">High</button>
+            <button class="filter-btn" data-filter="Medium">Medium</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>THREAT / INDICATOR</th><th>SEVERITY</th><th>SOURCE</th><th>TIME (UTC)</th><th>STATUS</th><th><span class="sr-only">Action</span></th></tr></thead>
+            <tbody id="threatTable">
+              <tr><td colspan="6" class="loading-cell">Loading simulated threat feed...</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-footer"><span id="resultCount">Showing 6 simulated events</span><span>Data is fictional and for portfolio demonstration only.</span></div>
+      </section>
+
+      <section class="toolkit-section" id="toolkit">
+        <div class="section-title"><div><p class="eyebrow">PRACTICAL UTILITIES</p><h2>Analyst toolkit</h2></div><span class="section-note">Client-side demonstrations · No data is sent</span></div>
+        <div class="toolkit-grid">
+          <article class="panel tool-card">
+            <div class="tool-icon">⌁</div><div><h3>IOC quick lookup</h3><p>Check whether an indicator appears in this sample feed.</p></div>
+            <form id="iocForm" class="tool-form">
+              <label for="iocInput">IP address or indicator</label>
+              <div class="input-action"><input id="iocInput" type="text" placeholder="e.g. 185.220.101.4" required><button type="submit">Check</button></div>
+              <p class="tool-result" id="iocResult" aria-live="polite">Try an indicator listed in the threat feed.</p>
+            </form>
+          </article>
+          <article class="panel tool-card">
+            <div class="tool-icon purple">⌑</div><div><h3>Password strength demo</h3><p>Evaluate a sample password locally in your browser.</p></div>
+            <form id="passwordForm" class="tool-form">
+              <label for="passwordInput">Test password <span>Do not enter a real password</span></label>
+              <div class="input-action"><input id="passwordInput" type="password" placeholder="Enter a sample password" autocomplete="off" required><button type="submit">Analyze</button></div>
+              <div class="strength-track"><i id="strengthBar"></i></div>
+              <p class="tool-result" id="passwordResult" aria-live="polite">Your result will appear here.</p>
+            </form>
+          </article>
+        </div>
+      </section>
+
+      <footer id="about"><span>© 2026 SENTINELLAB <b>·</b> STUDENT PORTFOLIO PROJECT</span><span>Built with HTML, CSS & JavaScript <b>·</b> <a href="#overview">Back to top ↑</a></span></footer>
+    </main>
+  </div>
+</body>
+</html>
